@@ -28,7 +28,7 @@ public class DependencyInjectorTests
 
     #endregion
 
-    #region InjectDependencies_NullServiceProvider_ThrowsArgumentNullException
+    #region InjectDependencies
 
     [Fact]
     public void InjectDependencies_NullServiceProvider_ThrowsArgumentNullException()

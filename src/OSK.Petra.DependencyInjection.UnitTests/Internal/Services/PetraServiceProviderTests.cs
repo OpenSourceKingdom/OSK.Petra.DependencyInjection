@@ -29,7 +29,7 @@ public class PetraServiceProviderTests
 
     #endregion
 
-    #region GetService_RegisteredService_ReturnsService
+    #region GetService
 
     [Fact]
     public void GetService_MultipleRegisteredServices_ReturnsCorrectService()
