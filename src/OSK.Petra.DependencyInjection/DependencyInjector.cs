@@ -27,30 +27,29 @@ public static class DependencyInjector
     /// </summary>
     /// <typeparam name="TValue">The object type being injected</typeparam>
     /// <param name="serviceProvider">The service provider to use for the injection</param>
-    /// <param name="value">The object being injected into</param>
-    /// <exception cref="ArgumentNullException"></exception>
-    public static void InjectDependencies<TValue>(IServiceProvider serviceProvider, TValue value)
+    /// <param name="target">The object being injected into</param>
+    /// <exception cref="ArgumentNullException">Thrown if either service provider or target paramters are null</exception>
+    public static void InjectDependencies<TValue>(IServiceProvider serviceProvider, TValue target)
         where TValue : class
     {
         if (serviceProvider is null)
         {
             throw new ArgumentNullException(nameof(serviceProvider));
         }
-        if (value is null)
+        if (target is null)
         {
-            throw new ArgumentNullException(nameof(value));
+            throw new ArgumentNullException(nameof(target));
         }
 
-        var objectType = value.GetType();
+        var objectType = target.GetType();
         if (!_injectionContexts.TryGetValue(objectType, out var injectionContexts))
         {
-            injectionContexts = GetInjectableMembers(objectType)
+            injectionContexts = [.. GetInjectableMembers(objectType)
                 .Select(memberInjectionData =>
                 {
                     var invoker = InvokerFactory.CreateInvoker(memberInjectionData.Item1, memberInjectionData.Item2);
-                    return new InjectionContext(invoker, memberInjectionData.Item3.IsRequired);
-                })
-                .ToArray();
+                    return new InjectionContext(invoker, !memberInjectionData.Item3.NotRequired);
+                })];
 
             _injectionContexts[objectType] = injectionContexts;
         }
@@ -63,7 +62,7 @@ public static class DependencyInjector
                 ? serviceProvider.GetRequiredService(serviceType)
                 : serviceProvider.GetService(serviceType);
 
-            injectionContext.Invoker.FastInvoke(value, [injectionArgument]);
+            injectionContext.Invoker.FastInvoke(target, [injectionArgument]);
         }
     }
 
