@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using OSK.Hexagonal.MetaData;
 using System;
 
 namespace OSK.Petra.DependencyInjection.Ports;
@@ -6,6 +7,7 @@ namespace OSK.Petra.DependencyInjection.Ports;
 /// <summary>
 /// A service provider specific to the Petra code ecosystem that is capable of creating scoped services for potential usage with a game scene configurator
 /// </summary>
+[HexagonalIntegration(HexagonalIntegrationType.LibraryProvided)]
 public interface IGameServiceProvider: IServiceProvider
 {
     /// <summary>
