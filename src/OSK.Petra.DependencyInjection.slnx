@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OSK.Petra.DependencyInjection.UnitTests/OSK.Petra.DependencyInjection.UnitTests.csproj" Id="dd53e21f-67c0-45b4-9a3a-6006757cabc2" />
+  <Project Path="OSK.Petra.DependencyInjection/OSK.Petra.DependencyInjection.csproj" />
+</Solution>
