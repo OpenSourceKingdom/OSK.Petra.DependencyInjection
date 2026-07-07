@@ -60,72 +60,16 @@ public class PetraServiceProviderTests
 
     #endregion
 
-    #region CreateScopedServices
+    #region GetServiceDescriptors
 
     [Fact]
-    public void CreateScopedServices_ContainsAllRegisteredServiceDescriptors()
+    public void GetServiceDescriptors_ReturnsServiceDescriptors()
     {
-        // Act
-        var scopedServices = _provider.CreateScopedServices();
-        var serviceTypes = scopedServices.Select(d => d.ServiceType).ToList();
+        // Arrange/Act
+        var descriptors = _provider.GetServiceDescriptors();
 
         // Assert
-        Assert.Contains(typeof(ITestService), serviceTypes);
-        Assert.Contains(typeof(IFakeService), serviceTypes);
-    }
-
-    [Fact]
-    public void CreateScopedServices_ScopedServiceProvider_ResolvesServicesFromRoot()
-    {
-        // Act
-        var scopedServices = _provider.CreateScopedServices();
-        var scopedProvider = scopedServices.BuildServiceProvider();
-        var testService = scopedProvider.GetRequiredService<ITestService>();
-        var fakeService = scopedProvider.GetRequiredService<IFakeService>();
-
-        // Assert
-        Assert.NotNull(testService);
-        Assert.NotNull(fakeService);
-    }
-
-    [Fact]
-    public void CreateScopedServices_ScopedServiceProvider_ReturnsSameInstanceAsRoot()
-    {
-        // Act
-        var scopedServices = _provider.CreateScopedServices();
-        var scopedProvider = scopedServices.BuildServiceProvider();
-        var rootTestService = (ITestService)_rootProvider.GetService(typeof(ITestService))!;
-        var scopedTestService = (ITestService)scopedProvider.GetService(typeof(ITestService))!;
-
-        // Assert
-        Assert.Same(rootTestService, scopedTestService);
-    }
-
-    [Fact]
-    public void CreateScopedServices_MultipleCalls_ReturnsIndependentCollections()
-    {
-        // Act
-        var scoped1 = _provider.CreateScopedServices();
-        var scoped2 = _provider.CreateScopedServices();
-
-        // Assert
-        Assert.NotSame(scoped1, scoped2);
-    }
-
-    [Fact]
-    public void CreateScopedServices_EmptyRootServiceCollection_ReturnsEmptyCollection()
-    {
-        // Arrange
-        var emptyServices = new ServiceCollection();
-        var emptyProvider = emptyServices.BuildServiceProvider();
-        var emptyPetraProvider = new PetraProvider(emptyProvider, emptyServices);
-
-        // Act
-        var scopedServices = emptyPetraProvider.CreateScopedServices();
-
-        // Assert
-        Assert.NotNull(scopedServices);
-        Assert.Empty(scopedServices);
+        Assert.Equal(_rootServices, descriptors);
     }
 
     #endregion
